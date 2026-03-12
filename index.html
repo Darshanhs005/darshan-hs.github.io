@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Darshan Harisamudra Shivalingaiah — Salesforce Architect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --cream: #ede7d5;
+    --accent: #c0392b;
+    --accent2: #2563eb;
+    --muted: #7a7060;
+    --line: #d4cbb8;
+    --card: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 3rem 5rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-title {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 420px;
+    margin-bottom: 3rem;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    padding: 0.85rem 2rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.25s;
+    cursor: pointer;
+    border: none;
+    display: inline-block;
+  }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .btn-outline:hover { background: var(--ink); color: var(--paper); }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-bg-text {
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 22vw;
+    font-weight: 900;
+    color: var(--cream);
+    letter-spacing: -0.05em;
+    line-height: 1;
+    user-select: none;
+    z-index: 0;
+    right: -2vw;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    z-index: 1;
+    position: relative;
+  }
+  .stat-box {
+    background: var(--paper);
+    padding: 2rem 2.5rem;
+    text-align: center;
+  }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-number span { color: var(--accent); }
+  .stat-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: var(--muted);
+    animation: scrollpulse 2s infinite;
+  }
+  @keyframes scrollpulse {
+    0%,100% { opacity: 0.4; } 50% { opacity: 1; }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+  .divider {
+    width: 48px; height: 3px;
+    background: var(--accent);
+    margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--ink); color: var(--paper); }
+  #about .section-label { color: #e87c6e; }
+  #about .section-title { color: var(--paper); }
+  #about .divider { background: #e87c6e; }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-body {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: #c8c0b0;
+    font-weight: 300;
+  }
+  .about-body p + p { margin-top: 1.25rem; }
+  .about-meta { display: flex; flex-direction: column; gap: 1.5rem; }
+  .meta-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .meta-icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .meta-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #e87c6e;
+    margin-bottom: 0.2rem;
+  }
+  .meta-value {
+    font-size: 0.95rem;
+    color: var(--paper);
+    font-weight: 400;
+  }
+  .cert-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+  .cert-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid #e87c6e;
+    color: #e87c6e;
+    border-radius: 2px;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--cream); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .skill-card {
+    background: var(--card);
+    padding: 2rem;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+  }
+  .skill-card-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+  }
+  .skill-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.4rem 0.85rem;
+    border-radius: 2px;
+    border: 1px solid var(--line);
+    transition: all 0.2s;
+  }
+  .skill-tag:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--paper); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--line);
+  }
+  .timeline-item {
+    position: relative;
+    padding-bottom: 3.5rem;
+    padding-left: 2rem;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 0.35rem;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translateX(-4px);
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .exp-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    background: var(--cream);
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+  }
+  .exp-location {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .exp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.15rem;
+  }
+  .exp-company {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .exp-bullets li {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+    padding-left: 1rem;
+    position: relative;
+    font-weight: 300;
+  }
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.8rem;
+  }
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .exp-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.65rem;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    border-radius: 2px;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--cream); }
+  .edu-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .edu-card::before {
+    content: attr(data-year);
+    position: absolute;
+    bottom: -0.5rem; right: -0.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1;
+    z-index: 0;
+  }
+  .edu-card > * { position: relative; z-index: 1; }
+  .edu-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .edu-field {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  .edu-school {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* ── CONTACT / FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 4rem 0 2rem;
+    text-align: center;
+  }
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .footer-tagline {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  .footer-links a {
+    color: #c8c0b0;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--paper); }
+  .footer-copy {
+    font-size: 0.75rem;
+    color: #4a4a4a;
+    border-top: 1px solid #1e1e1e;
+    padding-top: 2rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 800px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    #home { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 5rem 1.5rem 3rem; }
+    .about-grid, .skills-grid, .edu-grid { grid-template-columns: 1fr; }
+    .container { padding: 0 1.5rem; }
+    section { padding: 4rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">DHS</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-left">
+    <p class="hero-eyebrow">// Salesforce Architect & Developer</p>
+    <h1 class="hero-name">Darshan<br/><span>H. Shivalingaiah</span></h1>
+    <p class="hero-title">
+      Building enterprise-grade Salesforce solutions and intelligent integrations.
+      Experienced in Financial Service Cloud, Kantata PSA, and Azure technologies
+      with a focus on delivering measurable business outcomes.
+    </p>
+    <div class="hero-ctas">
+      <a href="#experience" class="btn btn-primary">View Experience</a>
+      <a href="mailto:darshanhs.shivalingaiah@gmail.com" class="btn btn-outline">Contact Me</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bg-text">SF</div>
+    <div class="hero-stats">
+      <div class="stat-box">
+        <div class="stat-number">5<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">8</div>
+        <div class="stat-label">Salesforce Certs</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Companies</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number"><span>∞</span></div>
+        <div class="stat-label">Integrations Built</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span class="scroll-line"></span>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="section-label">// 001 — Who I Am</p>
+    <h2 class="section-title">About Me</h2>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div class="about-body fade-up">
+        <p>Senior Salesforce Engineer and Consultant with 5+ years of experience specialising in complex Salesforce solutions across Financial Service Cloud, Kantata PSA, and enterprise integration architectures.</p>
+        <p>At Quantium, I lead end-to-end Salesforce consulting and development — delivering Azure Data Factory pipelines, SSO integrations, and custom Kantata enhancements while driving technical design reviews and sprint planning.</p>
+        <p>Holder of a Master of Artificial Intelligence from La Trobe University and 8x Salesforce certifications including Application Architect, I bring both architectural depth and hands-on delivery excellence to every engagement.</p>
+        <div class="cert-badges">
+          <span class="cert-badge">Application Architect</span>
+          <span class="cert-badge">Data Architecture & Management</span>
+          <span class="cert-badge">Sharing & Visibility Architect</span>
+          <span class="cert-badge">JavaScript Developer</span>
+          <span class="cert-badge">Platform Developer I</span>
+          <span class="cert-badge">Platform Developer II</span>
+          <span class="cert-badge">Platform App Builder</span>
+          <span class="cert-badge">Administrator</span>
+        </div>
+      </div>
+      <div class="about-meta fade-up">
+        <div class="meta-item">
+          <span class="meta-icon">✉️</span>
+          <div>
+            <p class="meta-label">Email</p>
+            <p class="meta-value">darshanhs.shivalingaiah@gmail.com</p>
+          </div>
+        </div>
+        <div class="meta-item">
+          <span class="meta-icon">📞</span>
+          <div>
+            <p class="meta-label">Phone</p>
+            <p class="meta-value">0432 729 488</p>
+          </div>
+        </div>
+        <div class="meta-item">
+          <span class="meta-icon">📍</span>
+          <div>
+            <p class="meta-label">Location</p>
+            <p class="meta-value">Notting Hill, Melbourne, VIC</p>
+          </div>
+        </div>
+        <div class="meta-item">
+          <span class="meta-icon">🎓</span>
+          <div>
+            <p class="meta-label">Education</p>
+            <p class="meta-value">Master of Artificial Intelligence — La Trobe University</p>
+          </div>
+        </div>
+        <div class="meta-item">
+          <span class="meta-icon">🏢</span>
+          <div>
+            <p class="meta-label">Current Role</p>
+            <p class="meta-value">Senior Salesforce Engineer / Consultant at Quantium</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label">// 002 — Technical Expertise</p>
+    <h2 class="section-title">My Skills</h2>
+    <div class="divider"></div>
+    <div class="skills-grid">
+      <div class="skill-card fade-up">
+        <p class="skill-card-title">Salesforce Platform</p>
+        <div class="skill-list">
+          <span class="skill-tag">Apex</span>
+          <span class="skill-tag">LWC</span>
+          <span class="skill-tag">Financial Service Cloud</span>
+          <span class="skill-tag">Sales Cloud</span>
+          <span class="skill-tag">Service Cloud</span>
+          <span class="skill-tag">Community Cloud</span>
+          <span class="skill-tag">SOQL</span>
+          <span class="skill-tag">Flows</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <p class="skill-card-title">Integrations & Cloud</p>
+        <div class="skill-list">
+          <span class="skill-tag">Azure Data Factory</span>
+          <span class="skill-tag">Azure SQL</span>
+          <span class="skill-tag">Kantata PSA</span>
+          <span class="skill-tag">REST API</span>
+          <span class="skill-tag">Postman</span>
+          <span class="skill-tag">Apex Data Loader</span>
+          <span class="skill-tag">Workbench</span>
+          <span class="skill-tag">SSO</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <p class="skill-card-title">Development & Admin</p>
+        <div class="skill-list">
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">JSON</span>
+          <span class="skill-tag">Jest</span>
+          <span class="skill-tag">Shield Encryption</span>
+          <span class="skill-tag">Apex Sharing</span>
+          <span class="skill-tag">Dashboards & Reports</span>
+          <span class="skill-tag">Data Migration</span>
+          <span class="skill-tag">Salesforce Admin</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label">// 003 — Work History</p>
+    <h2 class="section-title">Experience</h2>
+    <div class="divider"></div>
+    <div class="timeline">
+
+      <div class="timeline-item fade-up">
+        <div class="exp-meta">
+          <span class="exp-period">Jul 2023 — Present</span>
+          <span class="exp-location">📍 Melbourne, Australia</span>
+        </div>
+        <div class="exp-title">Senior Salesforce Engineer / Consultant</div>
+        <div class="exp-company">Quantium</div>
+        <ul class="exp-bullets">
+          <li>Lead end-to-end Salesforce consulting and development for Kantata PSA, ensuring optimal system performance and user experience</li>
+          <li>Designed and implemented custom Salesforce solutions to enhance Kantata application functionality</li>
+          <li>Implemented critical integrations including Azure Data Factory pipelines and Single Sign-On (SSO) functionality</li>
+          <li>Manage deployment processes and system health across production and non-production environments</li>
+          <li>Lead technical design reviews, work breakdown sessions, and sprint planning activities</li>
+          <li>Work closely with business stakeholders to define and estimate new epics; review and validate technical designs produced by team members</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Kantata PSA</span><span class="exp-tag">Azure Data Factory</span><span class="exp-tag">Apex</span>
+          <span class="exp-tag">LWC</span><span class="exp-tag">SSO</span><span class="exp-tag">Postman</span>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-up">
+        <div class="exp-meta">
+          <span class="exp-period">Jan 2022 — Jun 2023</span>
+          <span class="exp-location">📍 Melbourne, Australia</span>
+        </div>
+        <div class="exp-title">Salesforce Developer</div>
+        <div class="exp-company">GBST — WealthConnect</div>
+        <ul class="exp-bullets">
+          <li>Worked extensively with Lightning Web Components to customise the WealthConnect financial services product</li>
+          <li>Designed technical solutions and led code reviews across the development team</li>
+          <li>Mentored junior developers and managed the product's sharing architecture</li>
+          <li>Implemented JSON handling, Jest tests, Shield Platform Encryption, and Apex Sharing</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">LWC</span><span class="exp-tag">Apex</span><span class="exp-tag">Financial Services</span>
+          <span class="exp-tag">Shield Encryption</span><span class="exp-tag">Jest</span>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-up">
+        <div class="exp-meta">
+          <span class="exp-period">Feb 2018 — Feb 2020</span>
+          <span class="exp-location">📍 Bengaluru, India</span>
+        </div>
+        <div class="exp-title">Salesforce Developer & Administrator</div>
+        <div class="exp-company">Accenture</div>
+        <ul class="exp-bullets">
+          <li>Lead developer for OASIS application by Marriott — Unlimited Edition with 5,000+ user licences</li>
+          <li>Developed Visualforce pages, Visual Flow, and custom objects using Apex programming</li>
+          <li>Designed junction objects and implemented dependent picklists, formula fields, and validation rules</li>
+          <li>Worked on Flows, sharing rules, and approval processes for automated alerts and email generation</li>
+          <li>Developed dashboards and reports for different user profiles; performed data migration using Apex Data Loader and Workbench</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Apex</span><span class="exp-tag">Visualforce</span><span class="exp-tag">Salesforce Admin</span>
+          <span class="exp-tag">Data Migration</span><span class="exp-tag">Flows</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <p class="section-label">// 004 — Academic Background</p>
+    <h2 class="section-title">Education</h2>
+    <div class="divider"></div>
+    <div class="edu-grid">
+      <div class="edu-card fade-up" data-year="'21">
+        <p class="edu-period">2019 — 2021</p>
+        <p class="edu-degree">Master of Artificial Intelligence</p>
+        <p class="edu-field">Artificial Intelligence</p>
+        <p class="edu-school">La Trobe University, Melbourne</p>
+      </div>
+      <div class="edu-card fade-up" data-year="'17">
+        <p class="edu-period">2013 — 2017</p>
+        <p class="edu-degree">Bachelor of Engineering</p>
+        <p class="edu-field">Computer Science</p>
+        <p class="edu-school">Visvesvaraya Technological University, India</p>
+      </div>
+      <div class="edu-card fade-up" data-year="8x">
+        <p class="edu-period">Ongoing</p>
+        <p class="edu-degree">Salesforce Certifications</p>
+        <p class="edu-field">8 Active Certifications</p>
+        <p class="edu-school">Salesforce Trailhead & Certification Program</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-name">Darshan H. Shivalingaiah</p>
+  <p class="footer-tagline">Senior Salesforce Engineer & Consultant — Melbourne, VIC</p>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="mailto:darshanhs.shivalingaiah@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/darshan-harisamudra-shivalingaiah" target="_blank">LinkedIn</a>
+  </div>
+  <p class="footer-copy">© Darshan Harisamudra Shivalingaiah. All rights reserved.</p>
+</footer>
+
+<script>
+  // Intersection Observer for fade-up animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Smooth nav active state
+  const sections = document.querySelectorAll('section[id], footer');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--ink)' : '';
+    });
+  });
+</script>
+</body>
+</html>
